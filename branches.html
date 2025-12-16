@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Branches - MeatShop</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/branches.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🥩 MeatShop</a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <!-- <li><a href="stats.html">Shop Stats</a></li> -->
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <h1>Our Branches</h1>
+    <p>Select your nearest branch and place your order</p>
+  </section>
+
+
+  <!-- old logic -->
+  <!-- <section class="branches-section">
+    <div class="container">
+      <div class="branches-grid">
+        <div class="branch-card">
+          <div class="branch-image" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.pexels.com/photos/18882519/pexels-photo-18882519.jpeg') center/cover;"></div>
+          <div class="branch-content">
+            <h3>Gulshan-e-Iqbal</h3>
+            <p class="branch-location">📍 Gulshan 13-B Block 13-B, Gulshan-e-Iqbal</p>
+            <div class="meat-types">
+              <span class="meat-tag">Beef</span>
+              <span class="meat-tag">Chicken</span>
+              <span class="meat-tag">Fish</span>
+              <span class="meat-tag">Mutton</span>
+            </div>
+            <p class="branch-desc">Premium cuts available daily with expert butchers</p>
+            <a href="order.html?branch=downtown" class="btn btn-primary">Order Now</a>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <div class="branch-image" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://thumbs.dreamstime.com/b/fresh-meat-shop-wet-market-meat-shop-stall-fresh-chicken-pork-beef-sausages-local-wet-market-commonwealth-122264324.jpg') center/cover;"></div>
+          <div class="branch-content">
+            <h3>Gulistan-e-Johar</h3>
+            <p class="branch-location">📍 Rabiya City, Block 18, Gulistan-e-Johar</p>
+            <div class="meat-types">
+              <span class="meat-tag">Beef</span>
+              <span class="meat-tag">Chicken</span>
+              <span class="meat-tag">Fish</span>
+              <span class="meat-tag">Mutton</span>
+            </div>
+            <p class="branch-desc">Fresh daily deliveries and custom cutting services</p>
+            <a href="order.html?branch=north" class="btn btn-primary">Order Now</a>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <div class="branch-image" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://www.marktpos.com/hubfs/Blog%20Featured%20Images/Markt%20POS%20Blog/meat-shop-investment.webp') center/cover;"></div>
+          <div class="branch-content">
+            <h3>Saddar</h3>
+            <p class="branch-location">📍 Soldier Bazaar, Saddar</p>
+            <div class="meat-types">
+              <span class="meat-tag">Beef</span>
+              <span class="meat-tag">Chicken</span>
+              <span class="meat-tag">Fish</span>
+              <span class="meat-tag">Mutton</span>
+            </div>
+            <p class="branch-desc">Traditional market atmosphere with modern standards</p>
+            <a href="order.html?branch=east" class="btn btn-primary">Order Now</a>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <div class="branch-image" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://media.istockphoto.com/id/2186446494/photo/raw-beef-meat-freshly-brought-to-market-for-sale.jpg?s=612x612&w=0&k=20&c=nUm6tk8asrNBLlebhfRW_BUqgQnR78pXLjBlo1SW63w=') center/cover;"></div>
+          <div class="branch-content">
+            <h3>North Nazimabad</h3>
+            <p class="branch-location">📍 Burhani Rd, Block E, North Nazimabad</p>
+            <div class="meat-types">
+              <span class="meat-tag">Beef</span>
+              <span class="meat-tag">Chicken</span>
+              <span class="meat-tag">Fish</span>
+              <span class="meat-tag">Mutton</span>
+            </div>
+            <p class="branch-desc">Specialized in poultry and exotic meats</p>
+            <a href="order.html?branch=west" class="btn btn-primary">Order Now</a>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <div class="branch-image" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://media.istockphoto.com/id/450056783/photo/butchers-counter.jpg?s=612x612&w=0&k=20&c=ON3256z1TIGXqib7w6PNQcpb7_iBnUmSQkURjsmsdtc=') center/cover;"></div>
+          <div class="branch-content">
+            <h3>Clifton</h3>
+            <p class="branch-location">📍 Al-Habib Apartments, Block 8, Clifton</p>
+            <div class="meat-types">
+              <span class="meat-tag">Beef</span>
+              <span class="meat-tag">Chicken</span>
+              <span class="meat-tag">Fish</span>
+              <span class="meat-tag">Mutton</span>
+            </div>
+            <p class="branch-desc">Fast service and convenient parking available</p>
+            <a href="order.html?branch=south" class="btn btn-primary">Order Now</a>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <div class="branch-image" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.freepik.com/premium-photo/red-mullet-snapper-other-fish-sale-market-brixton-london_1048944-10294076.jpg?semt=ais_hybrid&w=740&q=80') center/cover;"></div>
+          <div class="branch-content">
+            <h3>Orangi Town</h3>
+            <p class="branch-location">📍 Banaras, Alighar Bazar, Orangi Town</p>
+            <div class="meat-types">
+              <span class="meat-tag">Beef</span>
+              <span class="meat-tag">Chicken</span>
+              <span class="meat-tag">Fish</span>
+              <span class="meat-tag">Mutton</span>
+            </div>
+            <p class="branch-desc">Our largest branch with complete selection</p>
+            <a href="order.html?branch=central" class="btn btn-primary">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+
+
+
+  <!-- new logic -->
+  <section class="branches-section">
+  <div class="container">
+    <div class="branches-grid" id="branchesContainer"> 
+      <!-- Cards JS generate karega -->
+     </div>
+  </div>
+</section> 
+
+
+
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>MeatShop</h3>
+        <p>Your trusted source for premium quality meat delivered fresh to your door.</p>
+      <div class="social-links">
+  <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+  <a href="#" class="insta"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="x"><i class="fab fa-x-twitter"></i></a>
+</div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="branches.html">Branches</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+     <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>📞 +92 334 8143870</p>
+          <p>✉️ info@meatshop.com</p>
+          <p>📍 Burhani Rd, Block E, North Nazimabad</p>
+        </div> 
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 MeatShop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

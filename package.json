@@ -1,0 +1,9 @@
+{
+  "name": "meatshop-frontend",
+  "version": "1.0.0",
+  "description": "Premium Meat Shop Sales System",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Build complete - static HTML/CSS/JS project'"
+  }
+}

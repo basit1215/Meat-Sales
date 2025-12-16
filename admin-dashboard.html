@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - MeatShop</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+    <link rel="stylesheet" href="styles/stats.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">🥩 MeatShop Admin</a>
+        <button class="mobile-toggle">☰</button>
+        <ul class="nav-links">
+          <!-- <li><a href="index.html">Logout</a></li> -->
+           <li><a href="index.html" id="logoutBtn">Logout</a></li>
+
+        </ul>
+      </div>
+    </nav>
+
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3>Admin Panel</h3>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active">📊 Dashboard</a>
+          <a href="./all-orders.html" class="sidebar-link">📦 All Orders</a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-main">
+        <div class="dashboard-header">
+          <h1>Dashboard Overview</h1>
+          <p>Our performance and service metrics</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-info">
+              <h3>Pending Orders</h3>
+
+              <!-- old code -->
+              <!-- <p class="stat-number">24</p> -->
+
+              <!-- new code -->
+              <p class="stat-number" id="pending-orders">--</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <h3>Completed Orders</h3>
+
+              <!-- old code -->
+              <!-- <p class="stat-number">156</p> -->
+
+              <!-- new code -->
+              <p class="stat-number" id="completed-orders">--</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <h3>Total Revenue</h3>
+
+              <!--old code  -->
+              <!-- <p class="stat-number">85,450 PKR</p> -->
+
+              <!--mew code  -->
+              <p class="stat-number" id="total-revenue">--</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="stats-section">
+          <div class="container">
+            <div class="stats-details">
+              <!--1st card  -->
+              <div class="detail-card">
+                <h3>Most Customers From</h3>
+
+                <!-- old code -->
+                <!-- <div class="branch-stats most-customers-from-card">
+                   <div class="branch-stat-item">
+                    <div class="branch-stat-name">Malir</div>
+                    <div class="branch-stat-orders">308 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Gulshan-e-Iqbal</div>
+                    <div class="branch-stat-orders">285 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">North Nazimabad</div>
+                    <div class="branch-stat-orders">270 customers</div>
+                  </div>
+                </div> -->
+
+                <!-- new code -->
+                <div
+                  class="branch-stats most-customers-from-card"
+                  id="most-customers-from"
+                >
+                  <!-- JS yaha dynamically insert karega -->
+                </div>
+              </div>
+
+              <!-- 2nd card -->
+              <div class="detail-card">
+                <h3>Popular Meat Types</h3>
+
+                <!-- old code -->
+                <!-- <div class="meat-stats popular-meat-types-card">
+                  <div class="meat-stat-item">
+                    <span class="meat-name">Beef</span>
+                    <span class="meat-count">450 orders</span>
+                  </div>
+                  <div class="meat-stat-item">
+                    <span class="meat-name">Chicken</span>
+                    <span class="meat-count">380 orders</span>
+                  </div>
+                  <div class="meat-stat-item">
+                    <span class="meat-name">Fish</span>
+                    <span class="meat-count">220 orders</span>
+                  </div>
+                  <div class="meat-stat-item">
+                    <span class="meat-name">Mutton</span>
+                    <span class="meat-count">200 orders</span>
+                  </div>
+                </div> -->
+
+                <!-- new code -->
+                <div
+                  class="meat-stats popular-meat-types-card"
+                  id="popular-meat-types"
+                ></div>
+              </div>
+
+              <!-- 3rd card -->
+              <div class="detail-card">
+                <h3>Branch Performance</h3>
+
+                <!-- old code -->
+                <!-- <div class="branch-stats branch-performance-card">
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Gulshan-e-Iqbal</div>
+                    <div class="branch-stat-orders">285 orders</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Gulistan-e-Johar</div>
+                    <div class="branch-stat-orders">245 orders</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Saddar</div>
+                    <div class="branch-stat-orders">230 orders</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">North Nazimabad</div>
+                    <div class="branch-stat-orders">195 orders</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Clifton</div>
+                    <div class="branch-stat-orders">210 orders</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Orangi Town</div>
+                    <div class="branch-stat-orders">180 orders</div>
+                  </div>
+                </div> -->
+
+                <!-- new code -->
+                <div
+                  class="branch-stats branch-performance-card"
+                  id="branch-performance"
+                ></div>
+              </div>
+
+              <!-- 4th card -->
+              <div class="detail-card">
+                <h3>All Customer Areas</h3>
+
+                <!-- old code -->
+                <!-- <div class="branch-stats all-customer-areas-card">
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Malir</div>
+                    <div class="branch-stat-orders">308 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Gulshan-e-Iqbal</div>
+                    <div class="branch-stat-orders">285 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">North Nazimabad</div>
+                    <div class="branch-stat-orders">270 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Gulistan-e-Johar</div>
+                    <div class="branch-stat-orders">245 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Saddar</div>
+                    <div class="branch-stat-orders">230 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Clifton</div>
+                    <div class="branch-stat-orders">210 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Korangi</div>
+                    <div class="branch-stat-orders">200 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Landhi</div>
+                    <div class="branch-stat-orders">190 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Orangi Town</div>
+                    <div class="branch-stat-orders">180 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">Shah Faisal Colony</div>
+                    <div class="branch-stat-orders">110 customers</div>
+                  </div>
+                  <div class="branch-stat-item">
+                    <div class="branch-stat-name">DHA</div>
+                    <div class="branch-stat-orders">105 customers</div>
+                  </div>
+                </div> -->
+
+                <!-- new code -->
+                <div
+                  class="branch-stats all-customer-areas-card"
+                  id="all-customer-areas"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div class="orders-section">
+        <h2>Recent Orders</h2>
+        <div class="table-container">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Branch</th>
+                <th>Meat Type</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ORD-001</td>
+                <td>John Smith</td>
+                <td>Downtown</td>
+                <td>Beef</td>
+                <td>5 KG</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>
+                  <button class="btn-sm btn-success" onclick="updateOrderStatus(this)">Deliver</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-002</td>
+                <td>Sarah Wilson</td>
+                <td>North Plaza</td>
+                <td>Chicken</td>
+                <td>3 KG</td>
+                <td><span class="status-badge status-transit">In Transit</span></td>
+                <td>
+                  <button class="btn-sm btn-success" onclick="updateOrderStatus(this)">Deliver</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-003</td>
+                <td>Mike Johnson</td>
+                <td>East Market</td>
+                <td>Lamb</td>
+                <td>4 KG</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>
+                  <button class="btn-sm btn-success" onclick="updateOrderStatus(this)">Deliver</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-004</td>
+                <td>Emily Brown</td>
+                <td>West Side</td>
+                <td>Mutton</td>
+                <td>6 KG</td>
+                <td><span class="status-badge status-delivered">Delivered</span></td>
+                <td>
+                  <button class="btn-sm" disabled>Completed</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-005</td>
+                <td>David Lee</td>
+                <td>South Branch</td>
+                <td>Beef</td>
+                <td>2 KG</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>
+                  <button class="btn-sm btn-success" onclick="updateOrderStatus(this)">Deliver</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div> -->

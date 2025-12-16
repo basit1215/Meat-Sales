@@ -1,0 +1,99 @@
+.page-header {
+  background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+  color: var(--white);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+.branches-section {
+  padding: 4rem 0;
+  background: var(--gray);
+}
+
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.branch-card {
+  background: var(--white);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+}
+
+.branch-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(220, 20, 60, 0.2);
+}
+
+.branch-image {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.branch-content {
+  padding: 1.5rem;
+}
+
+.branch-content h3 {
+  color: var(--primary-red);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.branch-location {
+  color: var(--text-gray);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.meat-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.meat-tag {
+  background: var(--gray);
+  color: var(--black);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.branch-desc {
+  color: var(--text-gray);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.branch-content .btn {
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .branches-grid {
+    grid-template-columns: 1fr;
+  }
+}

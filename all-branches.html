@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>All Branches - Admin</title>
+
+  <link rel="stylesheet" href="../styles/global.css" />
+  <link rel="stylesheet" href="../styles/dashboard.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">MeatShop Admin</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-header"><h3>Admin Panel</h3></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="all-orders.html" class="sidebar-link">All Orders</a>
+        <a href="all-branches.html" class="sidebar-link active">All Branches</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main container">
+      <div class="dashboard-header">
+        <h1>All Branches</h1>
+        <p>Manage branches and their meat types</p>
+      </div>
+
+      <div class="stats-grid" id="branchesContainer">
+        <!-- branch cards loaded here -->
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+  <script src="js/admin-api.js"></script>
+  <script>
+    // load branches from API and render cards
+    async function loadBranches() {
+      const container = document.getElementById('branchesContainer');
+      container.innerHTML = '<div class="card">Loading branches...</div>';
+      try {
+        const res = await fetch('/api/branches');
+        if (!res.ok) throw new Error('Failed to fetch branches');
+        const branches = await res.json();
+        container.innerHTML = '';
+        branches.forEach(b => {
+          const card = document.createElement('div');
+          card.className = 'stat-card';
+          card.innerHTML = `
+            <div>
+              <h3 style="color:var(--primary-red)">${b.name}</h3>
+              <p style="color:var(--text-gray)">${b.location || ''}</p>
+              <button class="btn btn-primary" style="margin-top:12px"
+                onclick="location.href='branch-meats.html?id=${b.id}'">
+                View Meat Types
+              </button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        container.innerHTML = '<div class="card">Error loading branches. Check API.</div>';
+        console.error(err);
+      }
+    }
+
+    // init
+    loadBranches();
+  </script>
+</body>
+</html>

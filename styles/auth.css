@@ -1,0 +1,139 @@
+.auth-container {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--gray) 0%, var(--white) 100%);
+  flex-direction: column;
+}
+
+.auth-card {
+  background: var(--white);
+  border-radius: 15px;
+  box-shadow: 0 10px 40px var(--shadow);
+  padding: 3rem;
+  max-width: 500px;
+  width: 100%;
+  animation: slideIn 0.6s ease-out;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.auth-card h1 {
+  color: var(--black);
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.auth-subtitle {
+  color: var(--text-gray);
+  font-size: 1rem;
+}
+
+.auth-form {
+  margin-top: 2rem;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--text-gray);
+}
+
+.auth-switch a {
+  color: var(--primary-red);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--black);
+  width: 100%;
+}
+
+.login-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.login-card {
+  background: var(--white);
+  border-radius: 15px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 5px 20px var(--shadow);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 3px solid transparent;
+}
+
+.login-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(220, 20, 60, 0.2);
+  border-color: var(--primary-red);
+}
+
+.login-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+
+.login-card h2 {
+  color: var(--primary-red);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.login-card p {
+  color: var(--text-gray);
+  line-height: 1.6;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 2rem;
+  }
+
+  .login-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .login-title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Branch Meat Types - Admin</title>
+
+  <link rel="stylesheet" href="../styles/global.css" />
+  <link rel="stylesheet" href="../styles/dashboard.css" />
+
+  <style>
+    .meat-row { display: grid; gap:18px; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); margin-top:18px; }
+    .meat-card { background:var(--white); padding:18px; border-radius:12px; box-shadow:var(--shadow); min-height:150px; display:flex; flex-direction:column; justify-content:space-between; }
+    .meat-card h4 { color:var(--primary-red); margin-bottom:6px; }
+    .meat-card .meta { color:var(--text-gray); margin-bottom:12px; }
+    .toggle-inline { display:flex; gap:10px; align-items:center; margin-top:8px; }
+    .modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); z-index:9999; }
+    .modal.active { display:flex; }
+    .modal-box { background:var(--white); padding:20px; border-radius:12px; width:380px; box-shadow:var(--shadow); }
+    .modal-box h3 { color:var(--primary-red); margin-bottom:10px; }
+    .small { font-size:0.9rem; color:var(--text-gray); }
+    .not-available { opacity:0.45; }
+    @media (max-width:600px) {
+      .meat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">MeatShop Admin</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-header"><h3>Admin Panel</h3></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="all-orders.html" class="sidebar-link">All Orders</a>
+        <a href="all-branches.html" class="sidebar-link">All Branches</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main container">
+      <div class="dashboard-header">
+        <h1 id="branchName">Branch - Meat Types</h1>
+        <p id="branchHint" class="small">Update prices and availability for the 4 fixed meat types.</p>
+      </div>
+
+      <div id="meatArea" class="meat-row">
+        <!-- meat cards -->
+      </div>
+
+      <div style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button id="saveBtn" class="btn btn-primary">Save All Changes</button>
+        <a href="all-branches.html" class="btn btn-secondary">Back</a>
+        <div id="statusText" style="align-self:center;color:var(--text-gray);font-size:0.95rem"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal for Update Price -->
+  <div id="priceModal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <h3>Update Price</h3>
+      <p id="modalMeatName" class="small"></p>
+      <div style="margin-top:10px;">
+        <label class="small">Price (Rs)</label>
+        <input id="modalPriceInput" type="number" class="input" placeholder="Enter price" />
+      </div>
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button id="modalSave" class="btn btn-primary">Save</button>
+        <button id="modalClose" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+  <script src="js/admin-api.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const branchId = params.get('id') || '';
+    const statusText = document.getElementById('statusText');
+
+    if (!branchId) {
+      document.getElementById('branchName').innerText = 'Branch not specified';
+    } else {
+      // load branch meta + meats
+      (async () => {
+        try {
+          // optional: get branch details (name)
+          const bRes = await fetch(`/api/branches/${branchId}`);
+          if (bRes.ok) {
+            const b = await bRes.json();
+            document.getElementById('branchName').innerText = (b.name || 'Branch') + ' - Meat Types';
+          }
+
+          await renderMeatsForBranchAPI(branchId);
+        } catch (e) {
+          console.error(e);
+          statusText.innerText = 'Error loading data. Check API.';
+        }
+      })();
+    }
+
+    // Modal handling
+    const priceModal = document.getElementById('priceModal');
+    const modalPriceInput = document.getElementById('modalPriceInput');
+    let currentEdit = null;
+
+    window.openPriceModal = (branchId, meat) => {
+      currentEdit = { branchId, meat };
+      document.getElementById('modalMeatName').innerText = `${meat.name}`;
+      modalPriceInput.value = meat.price ?? '';
+      priceModal.classList.add('active');
+    };
+
+    document.getElementById('modalClose').onclick = () => {
+      priceModal.classList.remove('active');
+      currentEdit = null;
+    };
+
+    document.getElementById('modalSave').onclick = async () => {
+      if (!currentEdit) return;
+      const newPrice = Number(modalPriceInput.value || 0);
+      try {
+        await apiUpdatePrice(currentEdit.meat.id, { price: newPrice });
+        // refresh UI
+        await renderMeatsForBranchAPI(branchId);
+        priceModal.classList.remove('active');
+        currentEdit = null;
+        statusText.innerText = 'Price updated';
+        setTimeout(()=> statusText.innerText = '', 2000);
+      } catch (err) {
+        console.error(err);
+        alert('Failed to update price');
+      }
+    };
+
+    // availability toggle -> call API immediately
+    window.toggleAvailabilityAPI = async (meat) => {
+      try {
+        const newAvailable = !meat.available;
+        await apiUpdateAvailability(meat.id, { available: newAvailable });
+        await renderMeatsForBranchAPI(branchId);
+        statusText.innerText = 'Availability updated';
+        setTimeout(()=> statusText.innerText = '', 1800);
+      } catch (err) {
+        console.error(err);
+        alert('Failed to update availability');
+      }
+    };
+
+    // Reset price to 0 or default: call API
+    window.resetPriceAPI = async (meat) => {
+      if (!confirm('Reset price to 0?')) return;
+      try {
+        await apiUpdatePrice(meat.id, { price: 0 });
+        await renderMeatsForBranchAPI(branchId);
+        statusText.innerText = 'Price reset';
+        setTimeout(()=> statusText.innerText = '', 1500);
+      } catch (err) {
+        console.error(err);
+        alert('Failed to reset price');
+      }
+    };
+
+    // Save All -> loop through meats and update via API (ensures server state matches UI)
+    document.getElementById('saveBtn').onclick = async () => {
+      try {
+        const meats = await apiGetMeats(branchId);
+        // we send each meat's current fields to server (price & available)
+        statusText.innerText = 'Saving...';
+        for (const m of meats) {
+          await apiUpdatePrice(m.id, { price: m.price || 0 });
+          await apiUpdateAvailability(m.id, { available: !!m.available });
+        }
+        statusText.innerText = 'All changes saved';
+        setTimeout(()=> statusText.innerText = '', 1500);
+      } catch (err) {
+        console.error(err);
+        alert('Failed to save all changes');
+      }
+    };
+
+    // Render meats using API helper from admin-api.js
+    async function renderMeatsForBranchAPI(branchId) {
+      const meatArea = document.getElementById('meatArea');
+      meatArea.innerHTML = '<div class="card">Loading...</div>';
+      try {
+        const meats = await apiGetMeats(branchId); // expects array with {id,name,price,available}
+        meatArea.innerHTML = '';
+        // ensure fixed order: Chicken, Beef, Mutton, Fish
+        const order = ['Chicken','Beef','Mutton','Fish'];
+        // create map then order
+        const map = {};
+        meats.forEach(m => map[m.name] = m);
+        const ordered = order.map(n => map[n] ? map[n] : { name: n, id: `temp-${n}`, price: 0, available: false });
+
+        ordered.forEach(m => {
+          const card = document.createElement('div');
+          card.className = 'meat-card' + (!m.available ? ' not-available' : '');
+          card.innerHTML = `
+            <div>
+              <h4>${m.name}</h4>
+              <div class="meta">Price: Rs <strong id="price_text_${m.id}">${m.price ?? 0}</strong></div>
+
+              <div style="display:flex; gap:8px; margin-bottom:8px;">
+                <button class="btn btn-primary" onclick="openPriceModal('${branchId}', ${JSON.stringify(m)})">Update Price</button>
+                <button class="btn btn-secondary" onclick="resetPriceAPI(${JSON.stringify(m)})">Reset</button>
+              </div>
+
+              <div class="toggle-inline">
+                <input type="checkbox" id="avail_${m.id}" ${m.available ? 'checked' : ''} onchange="toggleAvailabilityAPI(${JSON.stringify(m)})" />
+                <label for="avail_${m.id}" class="small">Available</label>
+              </div>
+            </div>
+          `;
+          meatArea.appendChild(card);
+        });
+      } catch (err) {
+        meatArea.innerHTML = '<div class="card">Error loading meats.</div>';
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

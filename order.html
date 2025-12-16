@@ -1,0 +1,331 @@
+
+
+
+
+
+<!-- new code -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Order - MeatShop</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/order.css">
+</head>
+<body>
+
+
+  <script>
+    const username = localStorage.getItem("username");
+    if (!username) {
+      alert("Please login first to place an order!");
+      window.location.href = "user-login.html";
+    }
+  </script>
+
+
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🥩 MeatShop</a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="order-section">
+    <div class="container">
+      <div class="order-container">
+        <div class="order-form-card">
+          <h1>Place Your Order</h1>
+          <p class="order-subtitle">Fill in the details to order fresh premium meat</p>
+
+          <form id="orderForm">
+            <div class="form-group">
+              <label for="branch">Select Branch</label>
+              <select id="branch" name="branch" required>
+                <option value="">Loading branches...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="meatType">Meat Type</label>
+              <select id="meatType" name="meatType" required>
+                <option value="">Loading meat types...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity (KG)</label>
+              <input type="number" id="quantity" name="quantity" min="1" max="100" required placeholder="Enter quantity in KG">
+            </div>
+
+            <div class="form-group">
+              <label for="price">Total Price</label>
+              <input type="text" id="price" name="price" readonly placeholder="Price will show here">
+            </div>
+
+            <div class="form-group">
+              <label for="area">Your Area</label>
+              <textarea id="area" name="area" rows="1" required placeholder="Enter your area name"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required placeholder="03456789056">
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Special Instructions (Optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Any special cutting or handling instructions"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+          </form>
+        </div>
+
+        <div class="order-info">
+          <div class="info-card">
+            <h3>Why Order From Us?</h3>
+            <ul class="info-list">
+              <li>✅ Fresh daily stock</li>
+              <li>✅ Expert butchers</li>
+              <li>✅ Convenient shop pickup</li>
+              <li>✅ Hygienic handling</li>
+              <li>✅ Best prices</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Pickup Information</h3>
+            <p>Orders can be collected from the shop during business hours.</p>
+            <p><strong>Business Hours:</strong><br>Mon-Sat: 8:00 AM - 8:00 PM<br>Sunday: 9:00 AM - 6:00 PM<br>Holidays: 10:00 AM - 4:00 PM</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Payment</h3>
+            <p>Pay in cash when you pick up your order at the shop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <h2>✅ Order Placed!</h2>
+      <p>Your order has been successfully placed. You will receive a confirmation SMS soon.</p>
+      <button class="close-modal" onclick="closeModal('orderModal'); window.location.href='user-dashboard.html'">View My Orders</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>MeatShop</h3>
+        <p>Your trusted source for premium quality meat delivered fresh to your door.</p>
+       <div class="social-links">
+  <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+  <a href="#" class="insta"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="x"><i class="fab fa-x-twitter"></i></a>
+</div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="branches.html">Branches</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>📞 +92 334 8143870</p>
+          <p>✉️ info@meatshop.com</p>
+          <p>📍 Burhani Rd, Block E, North Nazimabad</p>
+        </div> 
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 MeatShop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+<!-- old code -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Order - MeatShop</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/order.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🥩 MeatShop</a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="branches.html">Branches</a></li>
+      
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="order-section">
+    <div class="container">
+      <div class="order-container">
+        <div class="order-form-card">
+          <h1>Place Your Order</h1>
+          <p class="order-subtitle">Fill in the details to order fresh premium meat</p>
+
+          <form id="orderForm">
+            <div class="form-group">
+              <label for="branch">Select Branch</label>
+              <select id="branch" name="branch" required>
+                <option value="">Choose a branch</option>
+                <option value="gulshan">Gulshan-e-Iqbal</option>
+                <option value="gulistan">Gulistan-e-Johar</option>
+                <option value="saddar">Saddar</option>
+                <option value="nazimabad">North Nazimabad</option>
+                <option value="clifton">Clifton</option>
+                <option value="orangi">Orangi Town</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="meatType">Meat Type</label>
+              <select id="meatType" name="meatType" required>
+                <option value="">Select meat type</option>
+                <option value="beef">Beef</option>
+                <option value="chicken">Chicken</option>
+                <option value="fish">Fish</option>
+                <option value="mutton">Mutton</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity (KG)</label>
+              <input type="number" id="quantity" name="quantity" min="1" max="100" required placeholder="Enter quantity in KG">
+            </div>
+
+            <div class="form-group">
+  <label for="price">Total Price</label>
+  <input type="text" id="price" name="price" readonly placeholder="Price will show here">
+</div>
+
+
+            <div class="form-group">
+              <label for="area">Your Area</label>
+              <textarea id="area" name="area" rows="1" required placeholder="Enter your area name"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required placeholder="03456789056">
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Special Instructions (Optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Any special cutting or handling instructions"></textarea>
+            </div>
+
+            <button type="#" class="btn btn-primary btn-full">Place Order</button>
+          </form>
+        </div>
+
+        <div class="order-info">
+          <div class="info-card">
+            <h3>Why Order From Us?</h3>
+            <ul class="info-list">
+              <li>✅ Fresh daily stock</li>
+              <li>✅ Expert butchers</li>
+              <li>✅ Convenient shop pickup</li>
+              <li>✅ Hygienic handling</li>
+              <li>✅ Best prices</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Pickup Information</h3>
+            <p>Orders can be collected from the shop during business hours.</p>
+            <p><strong>Business Hours:</strong><br>Mon-Sat: 8:00 AM - 8:00 PM<br>Sunday: 9:00 AM - 6:00 PM<br>Holidays: 10:00 AM - 4:00 PM</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Payment</h3>
+            <p>Pay in cash when you pick up your order at the shop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <h2>✅ Order Placed!</h2>
+      <p>Your order has been successfully placed. You will receive a confirmation SMS soon.</p>
+      <button class="close-modal" onclick="closeModal('orderModal'); window.location.href='user-dashboard.html'">View My Orders</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>MeatShop</h3>
+        <p>Your trusted source for premium quality meat delivered fresh to your door.</p>
+        <div class="social-links">
+          <a href="#">f</a>
+          <a href="#">t</a>
+          <a href="#">i</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="branches.html">Branches</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Info</h3>
+        <p>📞 +1 234 567 890</p>
+        <p>✉️ info@meatshop.com</p>
+        <p>📍 123 Market Street, City</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 MeatShop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html> -->
+

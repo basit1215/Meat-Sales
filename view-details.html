@@ -1,0 +1,561 @@
+
+
+
+<!-- new code -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeatShop – Branch Details</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+        <link rel="stylesheet" href="styles/branches.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body class="bg-gray-100">
+
+
+<!-- new code -->
+   <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">🥩 MeatShop</a>
+        <button class="mobile-toggle">☰</button>
+        <ul class="nav-links">
+          <li><a href="user-dashboard.html">Dashboard</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="order.html">Place Order</a></li>
+          <li><a href="index.html" onclick="logoutUser()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+
+
+
+  <!-- old code -->
+
+<!-- <nav class="bg-black text-white px-6 py-4 flex justify-between">
+  <h1 class="font-bold text-lg">🥩 MeatShop</h1>
+  <div class="space-x-4">
+    <a href="index.html">Home</a>
+    <a href="branches.html">Branches</a>
+    <a href="#">Cart</a>
+  </div>
+</nav> -->
+
+<header class="bg-red-600 text-white text-center page-header py-10">
+  <h1 class="text-3xl font-bold" id="branchName">Loading...</h1>
+  <p class="text-sm" id="branchDesc"></p>
+</header>
+
+<section
+  id="products"
+  class="max-w-6xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+</section>
+
+<section class="max-w-4xl mx-auto bg-white p-6 rounded shadow mb-10">
+  <h3 class="text-xl font-bold mb-4">My Cart</h3>
+
+  <div id="cartItems" class="space-y-4"></div>
+
+  <hr class="my-4" />
+
+  <div class="space-y-1 text-sm">
+    <p>Original Total: <span id="originalTotal">Rs 0</span></p>
+    <p class="text-green-600">Discount: <span id="discount">Rs 0</span></p>
+    <p class="font-bold text-lg">Final Total: <span id="finalTotal">Rs 0</span></p>
+  </div>
+
+  <button
+    onclick="completeOrder()"
+    class="mt-4 w-full bg-red-600 text-white py-3 rounded hover:bg-red-700">
+    Complete Order
+  </button>
+</section>
+
+
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>MeatShop</h3>
+          <p>
+            Your trusted source for premium quality meat delivered fresh to your
+            door.
+          </p>
+         <div class="social-links">
+  <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+  <a href="#" class="insta"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="x"><i class="fab fa-x-twitter"></i></a>
+</div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="branches.html">Branches</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+       <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>📞 +92 334 8143870</p>
+          <p>✉️ info@meatshop.com</p>
+          <p>📍 Burhani Rd, Block E, North Nazimabad</p>
+        </div> 
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 MeatShop. All rights reserved.</p>
+      </div>
+    </footer>
+
+
+<script src="js/view-details.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+<!-- old code -->
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeatShop – Gulshan Branch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<nav class="bg-black text-white px-6 py-4 flex justify-between">
+  <h1 class="font-bold text-lg">🥩 MeatShop</h1>
+  <div class="space-x-4">
+    <a href="#">Home</a>
+    <a href="#">Branches</a>
+    <a href="#">Cart</a>
+  </div>
+</nav>
+
+<header class="bg-red-600 text-white text-center py-10">
+  <h2 class="text-3xl font-bold">Gulshan Branch</h2>
+  <p class="text-sm">Fresh meat delivered daily — Select your items</p>
+</header>
+
+<section class="max-w-6xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6" id="products"></section>
+
+<section class="max-w-4xl mx-auto bg-white p-6 rounded shadow mb-10">
+  <h3 class="text-xl font-bold mb-4">My Cart</h3>
+
+  <div id="cartItems" class="space-y-4"></div>
+
+  <hr class="my-4" />
+
+  <div class="space-y-1 text-sm">
+    <p>Original Total: <span id="originalTotal">₹0</span></p>
+    <p class="text-green-600">Discount: <span id="discount">₹0</span></p>
+    <p class="font-bold text-lg">Final Total: <span id="finalTotal">₹0</span></p>
+  </div>
+
+  <button onclick="completeOrder()" class="mt-4 w-full bg-red-600 text-white py-3 rounded hover:bg-red-700">
+    Complete Order
+  </button>
+</section>
+
+
+
+
+<script src="js/view-details.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MeatShop – Gulshan Branch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100"> -->
+
+
+<!-- Navbar -->
+<!-- <nav class="bg-black text-white px-6 py-4 flex justify-between">
+<h1 class="font-bold text-lg">🥩 MeatShop</h1>
+<div class="space-x-4">
+<a href="#">Home</a>
+<a href="#">Branches</a>
+<a href="#">Cart</a>
+</div>
+</nav> -->
+
+
+<!-- Header -->
+<!-- <header class="bg-red-600 text-white text-center py-10">
+<h2 class="text-3xl font-bold">Gulshan Branch</h2>
+<p class="text-sm">Fresh meat delivered daily — Select your Items</p>
+</header> -->
+
+
+<!-- Products -->
+<!-- <section class="max-w-6xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6" id="products"></section> -->
+
+
+<!-- Cart -->
+<!-- <section class="max-w-4xl mx-auto bg-white p-6 rounded shadow mb-10">
+<h3 class="text-xl font-bold mb-4">My Cart</h3>
+
+
+<div id="cartItems" class="space-y-4"></div>
+
+
+<hr class="my-4" />
+
+
+<div class="space-y-1 text-sm">
+<p>Original Total: <span id="originalTotal">₹0</span></p>
+<p class="text-green-600">Discount: <span id="discount">₹0</span></p>
+<p class="font-bold text-lg">Final Total: <span id="finalTotal">₹0</span></p>
+</div>
+
+
+<button onclick="completeOrder()" class="mt-4 w-full bg-red-600 text-white py-3 rounded hover:bg-red-700">
+Complete Order
+</button>
+</section>
+
+
+<script src="js/view-details.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Details - MeatShop</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/view-details.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-container">
+        <a href="index.html" class="logo">🥩 MeatShop</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li>
+            <a href="cart.html">Cart 🛒 <span id="cartCount">0</span></a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="branch-section">
+      <h1 id="branchName">Gulshan Branch</h1>
+      <p class="subtitle">Fresh meat delivered daily — Select your items</p>
+
+      <div class="meats-grid" id="meatsContainer"></div>
+    </section>
+
+    <section class="cart-section">
+      <h2>My Cart</h2>
+      <div id="cartContainer"></div>
+
+      <div class="cart-footer">
+        <p class="total-text">Total: ₹<span id="cartTotal">0</span></p>
+        <p id="discountInfo" class="discount"></p>
+        <button id="orderDoneBtn" class="complete-btn">Complete Order</button>
+      </div>
+    </section>
+
+    <script src="js/view-details.js"></script>
+  </body>
+</html> -->
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Details - MeatShop</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/view-details.css" />
+    <style>
+      .meats-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .meat-card,
+      .cart-item {
+        border: 1px solid #ccc;
+        padding: 15px;
+        border-radius: 10px;
+        width: 200px;
+      }
+      .cart-section {
+        margin-top: 40px;
+        border-top: 2px solid #eee;
+        padding-top: 20px;
+      }
+      .cart-total {
+        margin-top: 20px;
+      }
+      .btn {
+        padding: 5px 10px;
+        border: none;
+        background-color: #007bff;
+        color: #fff;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .btn:disabled {
+        background-color: #aaa;
+        cursor: not-allowed;
+      }
+      button {
+        margin: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">🥩 MeatShop</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li>
+            <a href="cart.html">Cart 🛒 <span id="cartCount">0</span></a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="branch-meats-section">
+      <h1 id="branchName">Gulshan Branch</h1>
+      <div class="meats-grid" id="meatsContainer"></div>
+    </section>
+
+    <section class="cart-section">
+      <h2>My Cart</h2>
+      <div id="cartContainer"></div>
+      <div class="cart-total">
+        <p>Total: ₹<span id="cartTotal">0</span></p>
+        <p id="discountInfo"></p>
+        <button id="orderDoneBtn" class="btn btn-primary">Order Done</button>
+      </div>
+    </section>
+
+    <script src="js/view-details.js"></script>
+  </body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- new behtreen codeeee -->
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branch Details - MeatShop</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mainRed: "#d60032",
+            mainRedLight: "#e41b50",
+            darkBlack: "#111111"
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+  <nav class="bg-darkBlack text-white py-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center px-4">
+
+      <a href="index.html" class="text-xl font-semibold flex items-center gap-2">
+        <span class="text-mainRed text-2xl">🥩</span> MeatShop
+      </a>
+
+      <ul class="flex gap-6 text-sm">
+        <li><a href="index.html" class="hover:text-mainRedLight transition">Home</a></li>
+        <li><a href="branches.html" class="hover:text-mainRedLight transition">Branches</a></li>
+
+        <li>
+          <a href="cart.html" class="hover:text-mainRedLight transition flex items-center gap-1">
+            🛒 Cart 
+            <span id="cartCount" class="bg-mainRed text-white px-2 py-0.5 rounded-full text-xs">0</span>
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <section class="bg-gradient-to-r from-mainRed to-mainRedLight text-white text-center py-16 shadow-lg">
+    <h1 id="branchName" class="text-4xl font-extrabold">Gulshan Branch</h1>
+    <p class="mt-2 opacity-90 text-lg">Fresh meat delivered daily — Select your items</p>
+  </section>
+
+  <section class="container mx-auto py-12 px-4">
+    <div id="meatsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
+
+      <div class="bg-white rounded-2xl shadow-md hover:shadow-2xl transition p-4 border border-gray-200 group cursor-pointer">
+
+        <div class="relative overflow-hidden rounded-xl">
+          <img src="https://images.pexels.com/photos/65175/pexels-photo-65175.jpeg"
+               class="w-full h-44 object-cover group-hover:scale-110 transition duration-500">
+
+          <div class="absolute bottom-2 left-2 bg-mainRed text-white text-xs px-3 py-1 rounded-full shadow">
+            ₹650 / kg
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-lg mt-3">Beef Boneless</h3>
+        <p class="text-gray-600 text-sm">Fresh boneless beef daily</p>
+
+        <button 
+          class="mt-4 w-full bg-mainRed hover:bg-mainRedLight transition text-white font-semibold py-2 rounded-lg shadow">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="container mx-auto px-4 pb-20">
+    <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">My Cart</h2>
+
+      <div id="cartContainer" class="space-y-5">
+
+        <div class="relative bg-gray-50 rounded-xl p-4 shadow border border-gray-200">
+
+          <button class="absolute top-3 right-3 text-gray-400 hover:text-mainRed transition text-xl">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <div class="flex items-center gap-4">
+            <img src="https://images.pexels.com/photos/65175/pexels-photo-65175.jpeg"
+                 class="w-20 h-20 rounded-lg object-cover border">
+
+            <div class="flex-1">
+              <h4 class="font-semibold text-gray-900">Beef Boneless</h4>
+              <p class="text-gray-500 text-sm">₹650 / kg</p>
+
+              <div class="flex items-center gap-3 mt-2">
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg 
+                               border border-gray-300 hover:border-mainRed hover:text-mainRed transition">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+
+                <span class="font-semibold text-gray-800">1</span>
+
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg 
+                               border border-gray-300 hover:border-mainRed hover:text-mainRed transition">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <p class="font-bold text-gray-900 text-xl">₹650</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t pt-6 mt-6">
+        <p class="text-xl font-semibold text-gray-900">
+          Total: ₹<span id="cartTotal">650</span>
+        </p>
+
+        <p id="discountInfo" class="text-mainRed mt-1 font-medium"></p>
+
+        <button 
+          id="orderDoneBtn"
+          class="mt-5 bg-mainRed hover:bg-mainRedLight transition text-white 
+                 py-3 w-full rounded-xl text-lg font-semibold shadow-md">
+          Complete Order
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  
+</body>
+</html> -->
+
+

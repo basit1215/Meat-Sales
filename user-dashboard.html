@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard - MeatShop</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+  </head>
+  <body>
+
+      <script>
+    const username = localStorage.getItem("username");
+    if (!username) {
+      alert("Please login first to place an order!");
+      window.location.href = "user-login.html";
+    }
+  </script>
+
+
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">🥩 MeatShop</a>
+        <button class="mobile-toggle">☰</button>
+        <ul class="nav-links">
+          <li><a href="user-dashboard.html">Dashboard</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="order.html">Place Order</a></li>
+          <li><a href="index.html" onclick="logoutUser()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="user-dashboard">
+      <div class="container">
+        <!-- DYNAMIC WELCOME -->
+        <div class="welcome-section">
+          <h1 id="welcomeUser"></h1>
+          <p>Manage your orders and place new ones</p>
+        </div>
+
+        <div class="dashboard-actions">
+          <div class="action-card" onclick="window.location.href='branches.html'">
+            <div class="action-icon">🛒</div>
+            <h3>Place New Order</h3>
+            <p>Order fresh meat from our branches</p>
+            <button class="btn btn-primary">Order Now</button>
+          </div>
+
+          <div class="action-card" onclick="scrollToOrders()">
+            <div class="action-icon">📦</div>
+            <h3>My Orders</h3>
+            <p>View and track your order history</p>
+            <button class="btn btn-secondary">View Orders</button>
+          </div>
+        </div>
+
+        <!-- ORDERS SECTION -->
+        <div class="orders-section" id="ordersSection">
+          <h2>My Recent Orders</h2>
+
+          <div class="orders-list" id="ordersList">
+            <!-- Orders will be added here dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>MeatShop</h3>
+          <p>
+            Your trusted source for premium quality meat delivered fresh to your
+            door.
+          </p>
+         <div class="social-links">
+  <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+  <a href="#" class="insta"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="x"><i class="fab fa-x-twitter"></i></a>
+</div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="branches.html">Branches</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+       <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>📞 +92 334 8143870</p>
+          <p>✉️ info@meatshop.com</p>
+          <p>📍 Burhani Rd, Block E, North Nazimabad</p>
+        </div> 
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 MeatShop. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/udashboard.js"></script>
+    <script>
+      function scrollToOrders() {
+        document
+          .getElementById("ordersSection")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+<!-- old code -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard - MeatShop</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🥩 MeatShop</a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-links">
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="order.html">Place Order</a></li>
+        <li><a href="index.html">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="user-dashboard">
+    <div class="container">
+      <div class="welcome-section">
+        <h1>Welcome Back, Customer!</h1>
+        <p>Manage your orders and place new ones</p>
+      </div>
+
+      <div class="dashboard-actions">
+        <div class="action-card" onclick="window.location.href='order.html'">
+          <div class="action-icon">🛒</div>
+          <h3>Place New Order</h3>
+          <p>Order fresh meat from our branches</p>
+          <button class="btn btn-primary">Order Now</button>
+        </div>
+        <div class="action-card" onclick="scrollToOrders()">
+          <div class="action-icon">📦</div>
+          <h3>My Orders</h3>
+          <p>View and track your order history</p>
+          <button class="btn btn-secondary">View Orders</button>
+        </div>
+      </div>
+
+      <div class="orders-section" id="ordersSection">
+        <h2>My Recent Orders</h2> -->
+
+<!-- old code -->
+<!-- <div class="orders-list">
+          <div class="order-item">
+            <div class="order-header">
+              <h4>Order #ORD-001</h4>
+              <span class="status-badge status-pending">Pending</span>
+            </div>
+            <div class="order-details">
+              <p><strong>Branch:</strong> North Nazimabad</p>
+              <p><strong>Meat Type:</strong> Beef</p>
+              <p><strong>Quantity:</strong> 5 KG</p>
+              <p><strong>Date:</strong> Nov 28, 2025</p>
+            </div>
+          </div>
+
+          <div class="order-item">
+            <div class="order-header">
+              <h4>Order #ORD-002</h4>
+              <span class="status-badge status-delivered">Completed</span>
+            </div>
+            <div class="order-details">
+              <p><strong>Branch:</strong> North Nazimabad</p>
+              <p><strong>Meat Type:</strong> Chicken</p>
+              <p><strong>Quantity:</strong> 3 KG</p>
+              <p><strong>Date:</strong> Nov 25, 2025</p>
+            </div>
+          </div>
+
+          <div class="order-item">
+            <div class="order-header">
+              <h4>Order #ORD-003</h4>
+              <span class="status-badge status-delivered">Completed</span>
+            </div>
+            <div class="order-details">
+              <p><strong>Branch:</strong> Saddar</p>
+              <p><strong>Meat Type:</strong> Fish</p>
+              <p><strong>Quantity:</strong> 4 KG</p>
+              <p><strong>Date:</strong> Nov 22, 2025</p>
+            </div>
+          </div>
+        </div> -->
+
+<!-- new code -->
+<!-- <div class="orders-list" id="ordersList"></div>
+
+   
+   
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>MeatShop</h3>
+        <p>Your trusted source for premium quality meat delivered fresh to your door.</p>
+        <div class="social-links">
+          <a href="#">f</a>
+          <a href="#">t</a>
+          <a href="#">i</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="branches.html">Branches</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Info</h3>
+        <p>📞 +1 234 567 890</p>
+        <p>✉️ info@meatshop.com</p>
+        <p>📍 123 Market Street, City</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 MeatShop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/udashboard.js"></script>
+  <script>
+    function scrollToOrders() {
+      document.getElementById('ordersSection').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html> -->

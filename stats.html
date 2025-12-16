@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Statistics - MeatShop</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/stats.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">🥩 MeatShop</a>
+        <button class="mobile-toggle">☰</button>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="stats.html">Shop Stats</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="page-header">
+      <h1>Shop Statistics</h1>
+      <p>Our performance and service metrics</p>
+    </section>
+
+    <section class="stats-section">
+      <div class="container">
+
+
+        
+        <!-- <div class="stats-main-grid">
+          <div class="stat-box">
+            <div class="stat-icon-large">📦</div>
+            <h2 class="stat-value" data-target="1250">0</h2>
+            <p class="stat-label">Total Orders</p>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-icon-large">🏪</div>
+            <h2 class="stat-value" data-target="6">0</h2>
+            <p class="stat-label">Active Branches</p>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-icon-large">🥩</div>
+            <h2 class="stat-value" data-target="4">0</h2>
+            <p class="stat-label">Meat Types</p>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-icon-large">😊</div>
+            <h2 class="stat-value" data-target="98">0</h2>
+            <p class="stat-label">Customer Satisfaction %</p>
+          </div>
+        </div> -->
+
+        <div class="stats-details">
+          <!-- <div class="detail-card">
+          <h3>Monthly Performance</h3>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Orders Completed</span>
+              <span>425/500</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Customer Retention</span>
+              <span>92%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 92%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>On-Time Pickup</span>
+              <span>96%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 96%"></div>
+            </div>
+          </div>
+             </div> -->
+
+          <div class="detail-card">
+            <h3>Customer Area Insights</h3>
+
+            <!-- 1: Which areas my customers come from -->
+            <div class="progress-item">
+              <div class="progress-header">
+                <p class="text-black">All Customer Areas</p>
+              </div>
+
+              <!-- <div class="progress-bar">
+                 <div class="progress-fill" style="width: 100%"></div>
+                      </div> -->
+            </div>
+
+            <!-- Scrollable Unlimited Area List -->
+            <div
+              class="area-list"
+              style="max-height: 200px; overflow-y: auto; padding-right: 5px"
+            >
+              <!-- Example areas — you can add unlimited -->
+              <div class="area-item">
+                <span class="area-name">Gulshan-e-Iqbal</span>
+                <span class="area-count">285 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">Gulistan-e-Johar</span>
+                <span class="area-count">245 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">Saddar</span>
+                <span class="area-count">230 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">Clifton</span>
+                <span class="area-count">210 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">North Nazimabad</span>
+                <span class="area-count">195 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">Orangi Town</span>
+                <span class="area-count">180 customers</span>
+              </div>
+
+              <!-- More areas example -->
+              <div class="area-item">
+                <span class="area-name">Malir</span>
+                <span class="area-count">160 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">Korangi</span>
+                <span class="area-count">140 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">Landhi</span>
+                <span class="area-count">120 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">Shah Faisal Colony</span>
+                <span class="area-count">110 customers</span>
+              </div>
+
+              <div class="area-item">
+                <span class="area-name">DHA</span>
+                <span class="area-count">105 customers</span>
+              </div>
+
+              <!-- Add Unlimited More Here -->
+            </div>
+
+            <br />
+            <!-- 2: Which area most of my customers come from -->
+            <div class="progress-item" style="margin-top: 20px">
+              <div class="progress-header">
+                <span>Most Customers From</span>
+                <span>Gulshan-e-Iqbal</span>
+              </div>
+
+              <!-- <div class="progress-bar">
+            <div class="progress-fill" style="width: 85%;"></div>
+          <    /div> -->
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h3>Popular Meat Types</h3>
+            <div class="meat-stats">
+              <div class="meat-stat-item">
+                <span class="meat-name">Beef</span>
+                <span class="meat-count">450 orders</span>
+              </div>
+              <div class="meat-stat-item">
+                <span class="meat-name">Chicken</span>
+                <span class="meat-count">380 orders</span>
+              </div>
+              <div class="meat-stat-item">
+                <span class="meat-name">Fish</span>
+                <span class="meat-count">220 orders</span>
+              </div>
+              <div class="meat-stat-item">
+                <span class="meat-name">Mutton</span>
+                <span class="meat-count">200 orders</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h3>Branch Performance</h3>
+            <div class="branch-stats">
+              <div class="branch-stat-item">
+                <div class="branch-stat-name">Gulshan-e-Iqbal</div>
+                <div class="branch-stat-orders">285 orders</div>
+              </div>
+              <div class="branch-stat-item">
+                <div class="branch-stat-name">Gulistan-e-Johar</div>
+                <div class="branch-stat-orders">245 orders</div>
+              </div>
+              <div class="branch-stat-item">
+                <div class="branch-stat-name">Saddar</div>
+                <div class="branch-stat-orders">230 orders</div>
+              </div>
+              <div class="branch-stat-item">
+                <div class="branch-stat-name">North Nazimabad</div>
+                <div class="branch-stat-orders">195 orders</div>
+              </div>
+              <div class="branch-stat-item">
+                <div class="branch-stat-name">Clifton</div>
+                <div class="branch-stat-orders">210 orders</div>
+              </div>
+              <div class="branch-stat-item">
+                <div class="branch-stat-name">Orangi Town</div>
+                <div class="branch-stat-orders">180 orders</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>MeatShop</h3>
+          <p>
+            Your trusted source for premium quality meat delivered fresh to your
+            door.
+          </p>
+          <div class="social-links">
+            <a href="#">f</a>
+            <a href="#">t</a>
+            <a href="#">i</a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="branches.html">Branches</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>📞 +1 234 567 890</p>
+          <p>✉️ info@meatshop.com</p>
+          <p>📍 123 Market Street, City</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MeatShop. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/stats.js"></script>
+  </body>
+</html>
